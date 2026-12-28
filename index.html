@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#193e3b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>PDF/Image converter</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><img src="./icon-192.png" alt="" width="42" height="42"><div><h1>PDF/Image converter</h1><p>Documenti in testo, sul tuo dispositivo</p></div></div><div class="top-actions"><button id="theme" class="quiet" type="button" aria-label="Cambia tema">◐ <span id="themeLabel">Tema scuro</span></button><button id="install" class="quiet" type="button" hidden>Installa app</button></div></header>
+<main>
+<section class="intro"><div><h2>Converti i tuoi documenti</h2><p>Estrai testo, prepara Markdown e condividi solo ciò che ti serve.</p></div><div id="offline" role="status" class="pill">Preparazione offline…</div></section>
+<div class="layout">
+<aside class="panel source">
+<h3>Documenti</h3>
+<div id="drop" class="drop" tabindex="0" role="button" aria-label="Seleziona o trascina documenti"><div class="uploadIcon" aria-hidden="true">↑</div><strong>Trascina i tuoi file qui</strong><span>PDF, JPG, PNG, WEBP, DOCX, XLSX, TXT, MD</span><button id="pick" type="button" class="primary">Seleziona file</button></div>
+<input id="files" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.bmp,.gif,.docx,.xlsx,.txt,.md" multiple hidden><input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+<button id="camera" class="outline full" type="button">Scatta una foto</button>
+<div class="queuehead"><span id="fileCount">Nessun file</span><button id="clear" class="link" type="button" disabled>Rimuovi tutti</button></div>
+<ul id="queue" class="queue" aria-label="Documenti selezionati"></ul>
+<hr>
+<h3>Riconoscimento OCR</h3>
+<label for="language">Lingua del documento</label><select id="language"><option value="ita">Italiano</option><option value="eng">Inglese</option><option value="deu">Tedesco</option><option value="ita+eng">Italiano + inglese</option><option value="ita+eng+deu">Italiano + inglese + tedesco</option></select>
+<label class="check"><input id="forceOcr" type="checkbox"> Esegui OCR su tutte le pagine PDF</label>
+<p class="hint">Di default l'OCR analizza le pagine con poco o nessun testo estraibile.</p>
+<button id="convert" class="primary full" disabled type="button">Converti documenti</button>
+<div id="progressWrap" hidden><progress id="progress" max="100" value="0"></progress><p id="progressText" role="status" class="hint"></p><button id="cancel" class="outline full" type="button">Interrompi dopo il passaggio corrente</button></div>
+</aside>
+<section class="panel result">
+<div class="resulthead"><div><h3>Testo convertito</h3><p class="hint">Controlla contenuto e numeri prima di esportare.</p></div><button id="merge" type="button" class="outline" disabled>Unisci documenti</button></div>
+<label for="documentSelect" class="sr">Documento da visualizzare</label><select id="documentSelect" disabled><option>Nessun documento convertito</option></select>
+<div class="stats"><div><span>Caratteri</span><strong id="chars">0</strong></div><div><span>Parole</span><strong id="words">0</strong></div><div><span>Token stimati</span><strong id="tokens">0</strong></div></div>
+<div class="tabs"><button class="tab active" id="editTab" type="button" aria-selected="true">Modifica testo</button><button class="tab" id="previewTab" type="button" aria-selected="false">Anteprima</button><span id="dirty" class="hint"></span></div>
+<textarea id="editor" spellcheck="false" disabled placeholder="Il testo estratto verrà visualizzato qui…" aria-label="Testo Markdown modificabile"></textarea>
+<div id="preview" class="preview" hidden></div>
+<div class="export"><button id="copy" class="outline" type="button" disabled>Copia testo</button><button id="downloadTxt" class="outline" type="button" disabled>Scarica TXT</button><button id="downloadMd" class="primary" type="button" disabled>Scarica Markdown</button></div>
+<p class="hint">Token: conteggio locale cl100k_base, indicativo per altri modelli. Non stima i token visivi del file originale.</p>
+</section>
+</div>
+<footer><span class="privacy"><span aria-hidden="true">●</span> Elaborazione locale · Nessun caricamento documenti · Nessuna API AI</span><details><summary>Privacy e limiti</summary><p>Il testo e i file rimangono in memoria fino alla chiusura o ricarica della pagina. Salva il risultato prima di uscire. L'installazione scarica componenti e modelli OCR dal sito che ospita l'app. Il sito può registrare l'accesso, non riceve i documenti. PDF complessi, diagrammi, tabelle, manoscritti e scansioni sfuocate possono richiedere verifica. Sono supportati Word DOCX ed Excel XLSX, non i vecchi formati DOC o XLS.</p></details></footer>
+</main><div id="toast" role="status" aria-live="polite" hidden></div>
+</body></html>
